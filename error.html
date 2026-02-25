@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Incident</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-50 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-12 rounded shadow-2xl border-4 border-red-600 text-center max-w-xl">
+        <h1 class="text-4xl font-black text-red-600 mb-6 font-mono">SECURITY INCIDENT HEADER</h1>
+        
+        <div class="bg-red-100 p-6 rounded mb-8">
+            <p class="text-red-800 font-bold underline mb-4 text-lg text-left">
+                REGULATORY COMPLIANCE WARNING:
+            </p>
+            <p class="text-red-700 text-sm leading-relaxed text-left">
+                Unauthorized access to this clinical information system is strictly prohibited. 
+                Any attempt to bypass security protocols is a violation of hospital policy and data protection laws. 
+                All system activity is currently being logged for investigation.
+            </p>
+        </div>
+        
+        <button onclick="resetSession()" class="bg-red-700 text-white px-10 py-3 rounded-lg font-bold hover:bg-red-800 uppercase tracking-widest">
+            Reset Session & Exit
+        </button>
+    </div>
+
+    <script>
+        function resetSession() {
+            
+            localStorage.clear();
+          
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

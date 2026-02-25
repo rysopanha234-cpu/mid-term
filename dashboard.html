@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - PulsePoint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex min-h-screen">
+
+    <nav class="w-64 bg-white border-r border-gray-300 p-6">
+        <h2 class="text-xl font-bold text-red-600 border-b pb-4 mb-6 uppercase italic">PulsePoint CIS</h2>
+        <ul class="space-y-2 font-semibold">
+            <li onclick="showTab('main')" class="p-3 bg-red-50 text-red-600 rounded cursor-pointer">Clinical Summary</li>
+            <li onclick="showTab('patients')" class="p-3 hover:bg-gray-100 rounded cursor-pointer">Patient List</li>
+            <li id="adminNav" onclick="showTab('admin')" class="hidden p-3 text-red-700 border-t mt-4 cursor-pointer">Staff Directory</li>
+            <li onclick="logout()" class="p-3 text-gray-400 hover:text-red-600 cursor-pointer pt-10">Sign Out</li>
+        </ul>
+    </nav>
+
+    <main class="flex-grow p-10">
+        <header class="flex justify-between items-center mb-8 bg-white p-6 rounded shadow-sm border-t-4 border-red-600">
+            <h1 id="pageTitle" class="text-2xl font-bold text-gray-800">Clinical Summary</h1>
+            <span id="roleLabel" class="font-bold text-red-600 uppercase text-sm"></span>
+        </header>
+
+        <div id="mainTab" class="tab-content grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded shadow border-l-4 border-red-500">
+                <p class="text-gray-500 font-bold uppercase text-xs">Patient Alerts</p>
+                <p class="text-3xl font-black">15</p>
+            </div>
+            <div class="bg-white p-6 rounded shadow border-l-4 border-green-500">
+                <p class="text-gray-500 font-bold uppercase text-xs">Available Beds</p>
+                <p class="text-3xl font-black">28</p>
+            </div>
+            <div class="bg-white p-6 rounded shadow border-l-4 border-blue-500">
+                <p class="text-gray-500 font-bold uppercase text-xs">Daily Orders</p>
+                <p class="text-3xl font-black">42</p>
+            </div>
+        </div>
+
+        <div id="patientsTab" class="tab-content hidden">
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="font-bold mb-4 border-b pb-2">Currently Admitted</h3>
+                <table class="w-full text-left border">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="p-3 border">Patient Name</th>
+                            <th class="p-3 border">Room</th>
+                            <th class="p-3 border">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="p-3 border">Dara</td><td class="p-3 border">301-A</td><td class="p-3 border text-red-600 font-bold">Critical</td></tr>
+                        <tr><td class="p-3 border">Moka/td><td class="p-3 border">205-B</td><td class="p-3 border text-green-600 font-bold">Stable</td></tr>
+                        <tr><td class="p-3 border">Panha</td><td class="p-3 border">102-C</td><td class="p-3 border">Recovering</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="adminTab" class="tab-content hidden">
+            <div class="bg-white p-6 rounded shadow border-2 border-red-600">
+                <h3 class="font-bold mb-4">Internal Staff Directory</h3>
+                <ul class="list-disc ml-6 space-y-2">
+                    <li>Nurse reachna (ID: 9021)</li>
+                    <li>Dr. Sokna (ID: 1010)</li>
+                    <li>Admin Linda (ID: 0001)</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const role = localStorage.getItem("active_role");
+        if (!role) { window.location.href = "error.html"; }
+
+        document.getElementById('roleLabel').innerText = "Logged as: " + role;
+        if (role === "Admin") { document.getElementById('adminNav').classList.remove('hidden'); }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            const titleMap = { 'main': 'Clinical Summary', 'patients': 'Patient Management', 'admin': 'Staff Admin' };
+            document.getElementById('pageTitle').innerText = titleMap[tabName];
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
