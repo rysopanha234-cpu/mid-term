@@ -46,9 +46,9 @@
             if (/\d/.test(val)) count++;
             if (/[!@#$%^&*]/.test(val)) count++;
 
-            if (count <= 1) { feedback.innerText = "Strength: Weak"; feedback.style.color = "red"; }
-            else if (count === 2) { feedback.innerText = "Strength: Medium"; feedback.style.color = "orange"; }
-            else { feedback.innerText = "Strength: Strong"; feedback.style.color = "green"; }
+            if (count <= 1) { feedback.innerText = " Weak"; feedback.style.color = "red"; }
+            else if (count === 2) { feedback.innerText = " Medium"; feedback.style.color = "orange"; }
+            else { feedback.innerText = "Strong"; feedback.style.color = "green"; }
         };
 
         document.getElementById('loginForm').onsubmit = function(e) {
